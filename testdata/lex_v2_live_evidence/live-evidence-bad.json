@@ -1,0 +1,76 @@
+{
+  "scope": "lex-v2-live-evidence",
+  "environment": {
+    "name": "local-dev",
+    "type": "local",
+    "tenant_slug": "acme-legal",
+    "executed_at": "not-a-date"
+  },
+  "gates": {
+    "customer_or_staging_live_preflight": {
+      "status": "missing-live-evidence",
+      "command": "",
+      "executed_at": "",
+      "summary": "",
+      "artifacts": [
+        {
+          "path": "testdata/lex_v2_live_evidence/artifacts/bad-preflight.txt",
+          "required": true
+        }
+      ]
+    },
+    "real_tenant_migration_dry_run": {
+      "status": "fail",
+      "command": "node scripts/lex-v2-migration-dry-run.mjs",
+      "executed_at": "not-a-date",
+      "summary": "fixture missing source and target",
+      "artifacts": [
+        {
+          "path": "testdata/lex_v2_live_evidence/artifacts/bad-migration-dry-run.json",
+          "required": true
+        }
+      ]
+    },
+    "real_connector_sync_and_retry": {
+      "status": "pass",
+      "command": "fixture",
+      "executed_at": "2026-06-19T08:50:00.000Z",
+      "summary": "real WebCrawler sync only",
+      "artifacts": [
+        {
+          "path": "testdata/lex_v2_live_evidence/artifacts/bad-connector-sync-and-retry.json",
+          "required": true
+        }
+      ]
+    },
+    "real_ops_dashboard_backend_reconciliation": {
+      "status": "pass",
+      "command": "fixture",
+      "executed_at": "2026-06-19T09:00:00.000Z",
+      "summary": "ops dashboard only",
+      "artifacts": [
+        {
+          "path": "testdata/lex_v2_live_evidence/artifacts/bad-ops-reconciliation.json",
+          "required": true
+        }
+      ]
+    },
+    "full_cgo_docreader_platform_test_rerun": {
+      "status": "pass",
+      "command": "go test ./...",
+      "executed_at": "2026-06-19T09:30:00.000Z",
+      "summary": "go test ./... without CGO or DocReader evidence",
+      "artifacts": [
+        {
+          "path": "testdata/lex_v2_live_evidence/artifacts/bad-full-go-test.txt",
+          "required": true
+        }
+      ]
+    }
+  },
+  "signoff": {
+    "owner": "",
+    "accepted_at": "",
+    "notes": ""
+  }
+}

@@ -1,0 +1,369 @@
+{
+  "scope": "local-v2-acceptance",
+  "generated_at": "2026-06-19T10:21:41.121Z",
+  "status": "local-pass-needs-live-evidence",
+  "development_phase": {
+    "status": "local-development-pass",
+    "blocks_current_development": false,
+    "completed_local_gates": [
+      "preflight_fixture_check",
+      "migration_fixture_check",
+      "connector_report_check",
+      "ops_report_check",
+      "live_evidence_fixture_check",
+      "live_evidence_template_check",
+      "live_evidence_staging_pack_check",
+      "live_evidence_artifact_check",
+      "live_evidence_assemble_check",
+      "enterprise_permissions_go_tests",
+      "commercial_audit_go_tests",
+      "connector_productization_go_tests",
+      "template_and_ops_dashboard_go_tests",
+      "frontend_v2_unit_tests"
+    ],
+    "evidence_level": "local fixtures, generated reports, browser report artifact, checker self-tests, focused Go tests, and frontend unit tests",
+    "next_development_action": "continue product development or review remaining local gaps without waiting for live evidence"
+  },
+  "final_acceptance": {
+    "status": "pending-live-evidence",
+    "blocks_goal_completion": true,
+    "live_evidence_required_path": "output/lex-v2-live-evidence.json",
+    "required_gate_command": "node scripts/lex-v2-live-evidence-check.mjs --evidence output/lex-v2-live-evidence.json",
+    "note": "live evidence is not required to keep development moving, but it is required before final V2 completion"
+  },
+  "commands": [
+    {
+      "name": "preflight_fixture_check",
+      "command": "node scripts/lex-v2-preflight-fixture-check.mjs",
+      "cwd": ".",
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "[PASS] LexCog V2 dedicated-cloud preflight fixture check passed",
+      "stderr": ""
+    },
+    {
+      "name": "migration_fixture_check",
+      "command": "node scripts/lex-v2-migration-fixture-check.mjs",
+      "cwd": ".",
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "[PASS] LexCog V2 migration fixture check passed",
+      "stderr": ""
+    },
+    {
+      "name": "connector_report_check",
+      "command": "node scripts/lex-v2-connector-report-check.mjs",
+      "cwd": ".",
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "[PASS] LexCog V2 connector report check passed: output/lex-v2-connector-check.json",
+      "stderr": ""
+    },
+    {
+      "name": "ops_report_check",
+      "command": "node scripts/lex-v2-ops-report-check.mjs",
+      "cwd": ".",
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "[PASS] LexCog V2 ops dashboard report check passed: output/playwright/lex-v2-ops-dashboard-report.json",
+      "stderr": ""
+    },
+    {
+      "name": "live_evidence_fixture_check",
+      "command": "node scripts/lex-v2-live-evidence-fixture-check.mjs",
+      "cwd": ".",
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "[PASS] LexCog V2 live evidence fixture check passed",
+      "stderr": ""
+    },
+    {
+      "name": "live_evidence_template_check",
+      "command": "node scripts/lex-v2-live-evidence-template-check.mjs",
+      "cwd": ".",
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "[PASS] LexCog V2 live evidence template check passed",
+      "stderr": ""
+    },
+    {
+      "name": "live_evidence_staging_pack_check",
+      "command": "node scripts/lex-v2-live-evidence-staging-pack-check.mjs",
+      "cwd": ".",
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "[PASS] LexCog V2 live evidence staging pack check passed",
+      "stderr": ""
+    },
+    {
+      "name": "live_evidence_artifact_check",
+      "command": "node scripts/lex-v2-live-evidence-artifact-check.mjs",
+      "cwd": ".",
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "[PASS] LexCog V2 live evidence artifact check passed",
+      "stderr": ""
+    },
+    {
+      "name": "live_evidence_assemble_check",
+      "command": "node scripts/lex-v2-live-evidence-assemble-check.mjs",
+      "cwd": ".",
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "[PASS] LexCog V2 live evidence assemble check passed",
+      "stderr": ""
+    }
+  ],
+  "focused_tests": [
+    {
+      "name": "enterprise_permissions_go_tests",
+      "command": "go test ./internal/application/service -run Enterprise -count=1 && go test ./internal/application/service -run LexCommercialServiceEvaluatePermissionPolicy -count=1 && go test ./internal/application/repository -run EnterprisePermission -count=1 && go test ./internal/handler -run LexCommercialHandler_Permissions -count=1 && go test ./internal/middleware -run Lex -count=1",
+      "cwd": ".",
+      "status": "pass",
+      "exit_code": 0,
+      "runs": [
+        {
+          "name": "enterprise_permissions_go_tests:service_enterprise",
+          "command": "go test ./internal/application/service -run Enterprise -count=1",
+          "cwd": ".",
+          "status": "pass",
+          "exit_code": 0,
+          "stdout": "ok  \tgithub.com/Tencent/WeKnora/internal/application/service\t0.160s",
+          "stderr": ""
+        },
+        {
+          "name": "enterprise_permissions_go_tests:service_policy_evaluator",
+          "command": "go test ./internal/application/service -run LexCommercialServiceEvaluatePermissionPolicy -count=1",
+          "cwd": ".",
+          "status": "pass",
+          "exit_code": 0,
+          "stdout": "ok  \tgithub.com/Tencent/WeKnora/internal/application/service\t0.275s",
+          "stderr": ""
+        },
+        {
+          "name": "enterprise_permissions_go_tests:repository_enterprise_permissions",
+          "command": "go test ./internal/application/repository -run EnterprisePermission -count=1",
+          "cwd": ".",
+          "status": "pass",
+          "exit_code": 0,
+          "stdout": "ok  \tgithub.com/Tencent/WeKnora/internal/application/repository\t0.090s",
+          "stderr": ""
+        },
+        {
+          "name": "enterprise_permissions_go_tests:handler_permissions",
+          "command": "go test ./internal/handler -run LexCommercialHandler_Permissions -count=1",
+          "cwd": ".",
+          "status": "pass",
+          "exit_code": 0,
+          "stdout": "ok  \tgithub.com/Tencent/WeKnora/internal/handler\t0.184s",
+          "stderr": ""
+        },
+        {
+          "name": "enterprise_permissions_go_tests:middleware_policy",
+          "command": "go test ./internal/middleware -run Lex -count=1",
+          "cwd": ".",
+          "status": "pass",
+          "exit_code": 0,
+          "stdout": "ok  \tgithub.com/Tencent/WeKnora/internal/middleware\t0.063s",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "commercial_audit_go_tests",
+      "command": "go test ./internal/application/repository -run LexCommercialRepositoryListCommercialAudit -count=1 && go test ./internal/application/service -run Lex -count=1 && go test ./internal/handler -run Lex -count=1 && go test ./internal/handler/session -run TestLogModelCalledWritesCommercialAudit -count=1",
+      "cwd": ".",
+      "status": "pass",
+      "exit_code": 0,
+      "runs": [
+        {
+          "name": "commercial_audit_go_tests:repository_audit_list",
+          "command": "go test ./internal/application/repository -run LexCommercialRepositoryListCommercialAudit -count=1",
+          "cwd": ".",
+          "status": "pass",
+          "exit_code": 0,
+          "stdout": "ok  \tgithub.com/Tencent/WeKnora/internal/application/repository\t0.187s",
+          "stderr": ""
+        },
+        {
+          "name": "commercial_audit_go_tests:service_lex_audit",
+          "command": "go test ./internal/application/service -run Lex -count=1",
+          "cwd": ".",
+          "status": "pass",
+          "exit_code": 0,
+          "stdout": "ok  \tgithub.com/Tencent/WeKnora/internal/application/service\t0.109s",
+          "stderr": ""
+        },
+        {
+          "name": "commercial_audit_go_tests:handler_lex_audit",
+          "command": "go test ./internal/handler -run Lex -count=1",
+          "cwd": ".",
+          "status": "pass",
+          "exit_code": 0,
+          "stdout": "ok  \tgithub.com/Tencent/WeKnora/internal/handler\t0.135s",
+          "stderr": ""
+        },
+        {
+          "name": "commercial_audit_go_tests:session_lex_audit",
+          "command": "go test ./internal/handler/session -run TestLogModelCalledWritesCommercialAudit -count=1",
+          "cwd": ".",
+          "status": "pass",
+          "exit_code": 0,
+          "stdout": "ok  \tgithub.com/Tencent/WeKnora/internal/handler/session\t0.081s",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "connector_productization_go_tests",
+      "command": "go test ./internal/datasource/connector/webcrawler -count=1 && go test ./internal/datasource/connector/filesystem -count=1 && go test ./internal/application/service -run DataSource -count=1 && go test ./internal/handler -run DataSource -count=1",
+      "cwd": ".",
+      "status": "pass",
+      "exit_code": 0,
+      "runs": [
+        {
+          "name": "connector_productization_go_tests:webcrawler_connector",
+          "command": "go test ./internal/datasource/connector/webcrawler -count=1",
+          "cwd": ".",
+          "status": "pass",
+          "exit_code": 0,
+          "stdout": "ok  \tgithub.com/Tencent/WeKnora/internal/datasource/connector/webcrawler\t0.098s",
+          "stderr": ""
+        },
+        {
+          "name": "connector_productization_go_tests:filesystem_connector",
+          "command": "go test ./internal/datasource/connector/filesystem -count=1",
+          "cwd": ".",
+          "status": "pass",
+          "exit_code": 0,
+          "stdout": "ok  \tgithub.com/Tencent/WeKnora/internal/datasource/connector/filesystem\t0.165s",
+          "stderr": ""
+        },
+        {
+          "name": "connector_productization_go_tests:datasource_service",
+          "command": "go test ./internal/application/service -run DataSource -count=1",
+          "cwd": ".",
+          "status": "pass",
+          "exit_code": 0,
+          "stdout": "ok  \tgithub.com/Tencent/WeKnora/internal/application/service\t0.239s",
+          "stderr": ""
+        },
+        {
+          "name": "connector_productization_go_tests:datasource_handler",
+          "command": "go test ./internal/handler -run DataSource -count=1",
+          "cwd": ".",
+          "status": "pass",
+          "exit_code": 0,
+          "stdout": "ok  \tgithub.com/Tencent/WeKnora/internal/handler\t0.122s",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "template_and_ops_dashboard_go_tests",
+      "command": "go test ./internal/application/service -run Lex -count=1 && go test ./internal/application/repository -run LexCommercial -count=1 && go test ./internal/handler -run LexCommercialHandler_AgentTemplates -count=1",
+      "cwd": ".",
+      "status": "pass",
+      "exit_code": 0,
+      "runs": [
+        {
+          "name": "template_and_ops_dashboard_go_tests:lex_service",
+          "command": "go test ./internal/application/service -run Lex -count=1",
+          "cwd": ".",
+          "status": "pass",
+          "exit_code": 0,
+          "stdout": "ok  \tgithub.com/Tencent/WeKnora/internal/application/service\t0.131s",
+          "stderr": ""
+        },
+        {
+          "name": "template_and_ops_dashboard_go_tests:lex_repository",
+          "command": "go test ./internal/application/repository -run LexCommercial -count=1",
+          "cwd": ".",
+          "status": "pass",
+          "exit_code": 0,
+          "stdout": "ok  \tgithub.com/Tencent/WeKnora/internal/application/repository\t0.306s",
+          "stderr": ""
+        },
+        {
+          "name": "template_and_ops_dashboard_go_tests:template_handler",
+          "command": "go test ./internal/handler -run LexCommercialHandler_AgentTemplates -count=1",
+          "cwd": ".",
+          "status": "pass",
+          "exit_code": 0,
+          "stdout": "ok  \tgithub.com/Tencent/WeKnora/internal/handler\t0.130s",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "frontend_v2_unit_tests",
+      "command": "node --test --test-reporter=spec",
+      "cwd": "frontend",
+      "status": "pass",
+      "exit_code": 0,
+      "stdout": "✔ hides Ollama unavailable tip while configuring a remote model (1.3095ms)\n✔ shows Ollama unavailable tip only for local non-rerank models (0.3183ms)\n✔ does not show Ollama unavailable tip before status is known or when Ollama is available (0.2ms)\n✔ defaultThinkingControl matches backend provider adapters (0.891ms)\n✔ renders an empty list when there are no knowledge bases (2.4834ms)\n✔ keeps a single owned KB (the case that always worked) (0.5905ms)\n✔ renders every owned KB once when there are two or more (#795 regression) (0.3652ms)\n✔ does not emit a KB twice when it is both owned and shared back (0.3517ms)\n✔ renders exactly one card per KB when several owned KBs are also shared back (0.3472ms)\n✔ collapses the same KB shared through multiple orgs into one card (2.683ms)\n✔ keeps the most-privileged permission when collapsing duplicate shares (0.3563ms)\n✔ guarantees unique keys across a mixed owned + shared set (0.5029ms)\n✔ orders pinned (newest first) → own → teammate → shared(editable first) (0.3545ms)\n✔ drops shared rows whose knowledge_base is null (0.302ms)\n✔ isSharedKbEditable treats admin/editor as editable, others read-only (0.217ms)\n✔ exposes the four fixed LexCog V1 knowledge-space scenario templates (1.4583ms)\n✔ applies support template as a document knowledge space, not a FAQ type switch (0.7487ms)\n✔ applies legal template with source-friendly wiki extraction and preserves external bindings (0.3298ms)\n✔ allows retry only for admins on failed or partial sync logs (0.6279ms)\n✔ keeps sync log retry hidden for read-only users (0.128ms)\n✔ refreshes wiki status when a polled document leaves an in-flight state (0.8713ms)\n✔ does not refresh wiki status for ordinary in-flight polling updates (0.1576ms)\n✔ formats plan and status labels with unknown values preserved (0.7796ms)\n✔ formats usage metrics and values for operator tables (21.5505ms)\n✔ classifies usage state from quota thresholds (0.2199ms)\n✔ formats rates for V2 ops dashboard (0.141ms)\n✔ matches template enablements by template and knowledge base scope (0.1851ms)\n✔ parses and stringifies quota JSON as an object only (0.8836ms)\n✔ returns YYYY-MM default usage period from a Date (0.8942ms)\nℹ tests 29\nℹ suites 0\nℹ pass 29\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 578.8166",
+      "stderr": ""
+    }
+  ],
+  "artifacts": {
+    "dedicated_cloud_preflight_fixture": {
+      "path": "testdata/lex_v2_preflight/dedicated-cloud.env",
+      "required": true
+    },
+    "migration_source_manifest": {
+      "path": "testdata/lex_v2_migration/source.json",
+      "required": true
+    },
+    "migration_target_ok_manifest": {
+      "path": "testdata/lex_v2_migration/target-ok.json",
+      "required": true
+    },
+    "connector_report": {
+      "path": "output/lex-v2-connector-check.json",
+      "required": true
+    },
+    "ops_dashboard_report": {
+      "path": "output/playwright/lex-v2-ops-dashboard-report.json",
+      "required": true
+    },
+    "ops_dashboard_screenshot": {
+      "path": "output/playwright/lex-v2-ops-dashboard.png",
+      "required": true
+    },
+    "live_connector_artifact_fixture": {
+      "path": "output/live-evidence-artifact-fixture/connector-sync-and-retry.json",
+      "required": true
+    },
+    "live_ops_artifact_fixture": {
+      "path": "output/live-evidence-artifact-fixture/ops-reconciliation.json",
+      "required": true
+    }
+  },
+  "remaining_live_gaps": [
+    {
+      "id": "customer_or_staging_live_preflight",
+      "status": "missing-live-evidence",
+      "evidence_needed": "Run strict dedicated-cloud preflight against customer or staging infrastructure."
+    },
+    {
+      "id": "real_tenant_migration_dry_run",
+      "status": "missing-live-evidence",
+      "evidence_needed": "Export source and target manifests for a real sample tenant and compare them."
+    },
+    {
+      "id": "real_connector_sync_and_retry",
+      "status": "missing-live-evidence",
+      "evidence_needed": "Sync real WebCrawler and filesystem sources, then verify failed or partial retry on site."
+    },
+    {
+      "id": "real_ops_dashboard_backend_reconciliation",
+      "status": "missing-live-evidence",
+      "evidence_needed": "Reconcile LexOpsDashboard figures and audit filters with real backend records."
+    },
+    {
+      "id": "full_cgo_docreader_platform_test_rerun",
+      "status": "missing-live-evidence",
+      "evidence_needed": "Rerun full Go tests in an environment with CGO, a C compiler, DocReader, platform bindings, and stable DNS."
+    }
+  ]
+}

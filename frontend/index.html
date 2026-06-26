@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>LexCog</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimal-ui">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="renderer" content="webkit">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="keywords" content="企业知识库,文档问答,智能问答,语义检索,知识智能体,引用溯源,权限隔离,审计追踪,企业AI,SaaS知识管理,私有化部署"/>
+    <meta name="description" content="LexCog 是面向企业业务文档的可信问答与推理智能体系统，帮助团队把制度、合同、产品、客服和研发资料转化为可引用、可权限控制、可审计的知识能力。"/>
+    <link rel="shortcut icon" type="image/png" href="./public/favicon.ico"/>
+    <link rel="apple-touch-icon" sizes="120x120" type="image/png" href="./public/favicon.ico"/>
+    <script src="/config.js"></script>
+</head>
+<body>
+<script>
+(function(){
+  var legacyTitle='We'+'Knora';
+  var t=localStorage.getItem('LexCog_anon_theme')||localStorage.getItem(legacyTitle+'_theme')||'light';
+  if(t==='system')t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+  document.documentElement.setAttribute('theme-mode',t);
+  /* 与 theme.css 中 --td-bg-color-page 一致，避免样式加载后整页背景从 #fff 跳到 #eee 触发重绘闪动 */
+  var bg=t==='dark'?'#181818':'#eee';
+  document.documentElement.style.background=bg;
+  document.documentElement.style.minHeight='100%';
+  document.documentElement.style.colorScheme=t==='dark'?'dark':'light';
+  document.body.style.background=bg;
+  document.body.style.minHeight='100%';
+  try{
+    var w=window.runtime;
+    if(w){
+      if(t==='dark'){
+        if(w.WindowSetDarkTheme)w.WindowSetDarkTheme();
+        if(w.WindowSetBackgroundColour)w.WindowSetBackgroundColour(24,24,24,255);
+      }else{
+        if(w.WindowSetLightTheme)w.WindowSetLightTheme();
+        if(w.WindowSetBackgroundColour)w.WindowSetBackgroundColour(238,238,238,255);
+      }
+    }
+  }catch(_){}
+})();
+</script>
+<script>
+(function(){
+  try {
+    var legacyLower='we'+'knora';
+    if ((localStorage.getItem('lexcog_lite_mode')||localStorage.getItem(legacyLower+'_lite_mode')) !== 'true') return;
+    var saved = sessionStorage.getItem('lexcog_lite_last_path')||sessionStorage.getItem(legacyLower+'_lite_last_path');
+    if (!saved || saved.indexOf('/platform/') !== 0 || saved.indexOf('/platform/organizations') === 0) return;
+    var path = window.location.pathname;
+    if (path !== '/platform' && path !== '/platform/knowledge-bases') return;
+    var target = saved.indexOf('#') >= 0 ? saved.slice(0, saved.indexOf('#')) : saved;
+    if (!target) return;
+    var current = window.location.pathname + window.location.search;
+    if (target !== current) window.history.replaceState(window.history.state, '', target);
+  } catch (e) {}
+})();
+</script>
+<!--
+  离线部署兼容：提前本地加载 tdesign-icons SVG sprite，避免 tdesign-vue-next 的
+  <t-icon> 运行时向 https://tdesign.gtimg.com 发起请求（见 issue #867 / #897）。
+  升级 tdesign-icons-vue-next 时需同步更新 public/tdesign-icons/<version>/fonts/index.js。
+-->
+<script src="/tdesign-icons/0.4.1/fonts/index.js"></script>
+<div id="app"></div>
+<script>
+(function(){
+  var legacyTitle='We'+'Knora';
+  var t=localStorage.getItem('LexCog_anon_theme')||localStorage.getItem(legacyTitle+'_theme')||'light';
+  if(t==='system')t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+  var bg=t==='dark'?'#181818':'#eee';
+  var el=document.getElementById('app');
+  if(el){ el.style.background=bg; el.style.minHeight='100%'; }
+})();
+</script>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
+

@@ -1,0 +1,64 @@
+{
+  "tenant": {
+    "id": "dedicated-tenant-7",
+    "slug": "acme-legal",
+    "name": "Acme Legal"
+  },
+  "subscription": {
+    "plan_code": "pro",
+    "quota_json": {
+      "users": 100,
+      "storage_bytes": 536870912000
+    }
+  },
+  "knowledge_bases": [
+    {
+      "id": "kb-contract",
+      "name": "Contract Center",
+      "type": "document",
+      "description": "Contract policy and playbook"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-contract-policy",
+      "knowledge_base_id": "kb-contract",
+      "title": "Contract Approval Policy.pdf",
+      "source_type": "file",
+      "checksum": "sha256:changed",
+      "parse_status": "completed"
+    }
+  ],
+  "permission_policies": [
+    {
+      "subject_type": "department",
+      "subject_id": "legal",
+      "resource_type": "knowledge_base",
+      "resource_id": "kb-contract",
+      "permission": "read",
+      "effect": "allow"
+    }
+  ],
+  "template_enablements": [
+    {
+      "template_code": "contract",
+      "knowledge_base_id": "kb-contract",
+      "agent_id": "agent-contract-dedicated",
+      "status": "disabled"
+    }
+  ],
+  "sample_questions": [
+    {
+      "knowledge_base_id": "kb-contract",
+      "question": "Who can approve non-standard liability clauses?",
+      "expected_citation_id": "doc-contract-policy",
+      "last_result": "failed"
+    }
+  ],
+  "ops_metrics": {
+    "no_answer_count": 9,
+    "answer_feedback_count": 2,
+    "unhelpful_feedback_count": 2,
+    "enabled_agent_template_count": 0
+  }
+}

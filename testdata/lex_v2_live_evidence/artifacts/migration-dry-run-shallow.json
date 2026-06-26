@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "issues": [],
+  "warnings": [],
+  "summary": {
+    "tenant_members": 3,
+    "knowledge_bases": 2,
+    "data_sources": 2,
+    "connector_sync_states": 2
+  }
+}

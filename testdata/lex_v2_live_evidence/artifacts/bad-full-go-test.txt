@@ -1,0 +1,3 @@
+CGO_ENABLED=0 go test ./...
+DocReader endpoint=localhost:50051 not reachable
+FAIL ./internal/application/service

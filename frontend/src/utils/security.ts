@@ -1,0 +1,438 @@
+/**
+ * 安全工具类 - 防止 XSS 攻击
+ */
+
+import DOMPurify from 'dompurify';
+import { LEGACY_STORAGE_KEYS, STORAGE_KEYS, readStorage } from '@/utils/storageKeys';
+import { readValidSelectedTenantHeader } from '@/utils/tenantHeader';
+
+const STORAGE_PROVIDER_SCHEME_RE = /^(local|minio|cos|tos|s3|oss|ks3|obs):\/\//i;
+
+// 配置 DOMPurify 的安全策略
+const DOMPurifyConfig = {
+  // 允许的标签
+  ALLOWED_TAGS: [
+    'p', 'br', 'strong', 'em', 'u', 's', 'del', 'ins',
+    'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+    'ul', 'ol', 'li', 'blockquote', 'pre', 'code',
+    'a', 'img', 'table', 'thead', 'tbody', 'tr', 'th', 'td',
+    'div', 'span', 'figure', 'figcaption', 'details', 'summary', 'think',
+    // Mermaid SVG 支持的标签
+    'svg', 'g', 'path', 'rect', 'circle', 'ellipse', 'line', 'polygon',
+    'polyline', 'text', 'tspan', 'defs', 'marker', 'filter', 'use',
+    'clippath', 'lineargradient', 'radialgradient', 'stop', 'pattern',
+    'image', 'foreignobject', 'desc', 'title', 'switch', 'symbol', 'mask',
+    // KaTeX MathML 支持的标签
+    'math', 'annotation', 'semantics', 'mo', 'mi', 'mn', 'msup', 'mrow', 'mfrac', 'msqrt', 'mroot', 'mstyle'
+  ],
+  // 允许的属性
+  ALLOWED_ATTR: [
+    'href', 'title', 'alt', 'src', 'class', 'id', 'style', 'data-protected-src',
+    'target', 'rel', 'width', 'height', 'open',
+    // Mermaid SVG 支持的属性
+    'd', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin',
+    'stroke-dasharray', 'stroke-dashoffset', 'stroke-miterlimit', 'stroke-opacity',
+    'fill-opacity', 'opacity', 'transform', 'viewbox', 'preserveaspectratio',
+    'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'rx', 'ry', 'r',
+    'dx', 'dy', 'text-anchor', 'dominant-baseline', 'font-family', 'font-size',
+    'font-weight', 'font-style', 'letter-spacing', 'word-spacing',
+    'marker-start', 'marker-mid', 'marker-end', 'markerunits', 'markerwidth',
+    'markerheight', 'refx', 'refy', 'orient', 'points', 'offset',
+    'gradientunits', 'gradienttransform', 'spreadmethod', 'stop-color', 'stop-opacity',
+    'patternunits', 'patterntransform', 'clippathunits', 'maskunits',
+    'filterunits', 'primitiveunits', 'xmlns', 'xmlns:xlink', 'xlink:href',
+    'version', 'baseprofile', 'enable-background', 'overflow', 'visibility',
+    'display', 'pointer-events', 'cursor', 'data-emit', 'direction',
+    // KaTeX MathML 支持的属性
+    'mathvariant', 'encoding', 'aria-hidden'
+  ],
+  USE_PROFILES: { html: true, svg: true, mathMl: true },
+  // 允许的协议
+  ALLOWED_URI_REGEXP: /^(?:(?:(?:f|ht)tps?|mailto|tel|callto|cid|xmpp):|(?:local|minio|cos|tos|s3|oss|ks3|obs):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i,
+  // 禁止的标签和属性
+  FORBID_TAGS: ['script', 'style', 'object', 'embed', 'form', 'input', 'button'],
+  FORBID_ATTR: ['onerror', 'onload', 'onclick', 'onmouseover', 'onfocus', 'onblur'],
+  // 其他安全配置
+  KEEP_CONTENT: true,
+  RETURN_DOM: false,
+  RETURN_DOM_FRAGMENT: false,
+  RETURN_DOM_IMPORT: false,
+  SANITIZE_DOM: true,
+  SANITIZE_NAMED_PROPS: true,
+  WHOLE_DOCUMENT: false,
+  // 自定义钩子函数
+  HOOKS: {
+    // 在清理前处理
+    beforeSanitizeElements: (currentNode: Element) => {
+      // 移除所有 script 标签
+      if (currentNode.tagName === 'SCRIPT') {
+        currentNode.remove();
+        return null;
+      }
+      // 移除所有事件处理器
+      const eventAttrs = ['onclick', 'onload', 'onerror', 'onmouseover', 'onfocus', 'onblur'];
+      eventAttrs.forEach(attr => {
+        if (currentNode.hasAttribute(attr)) {
+          currentNode.removeAttribute(attr);
+        }
+      });
+    },
+    // 在清理后处理
+    afterSanitizeElements: (currentNode: Element) => {
+      // 确保所有链接都有 rel="noopener noreferrer"
+      if (currentNode.tagName === 'A') {
+        const href = currentNode.getAttribute('href');
+        if (href && href.startsWith('http')) {
+          currentNode.setAttribute('rel', 'noopener noreferrer');
+          currentNode.setAttribute('target', '_blank');
+        }
+      }
+      // 确保所有图片都有 alt 属性
+      if (currentNode.tagName === 'IMG') {
+        if (!currentNode.getAttribute('alt')) {
+          currentNode.setAttribute('alt', '');
+        }
+      }
+    }
+  }
+};
+
+/**
+ * 安全地清理 HTML 内容
+ * @param html 需要清理的 HTML 字符串
+ * @returns 清理后的安全 HTML 字符串
+ */
+export function sanitizeHTML(html: string): string {
+  if (!html || typeof html !== 'string') {
+    return '';
+  }
+  
+  try {
+    const preparedHTML = protectProviderImageSrcInHTML(html);
+    return DOMPurify.sanitize(preparedHTML, DOMPurifyConfig);
+  } catch (error) {
+    console.error('HTML sanitization failed:', error);
+    // 如果清理失败，返回转义的纯文本
+    return escapeHTML(html);
+  }
+}
+
+function protectProviderImageSrcInHTML(html: string): string {
+  if (!html) return html;
+  const decodeProviderURL = (raw: string): string =>
+    raw
+      .replace(/&#x2f;/gi, '/')
+      .replace(/&#47;/g, '/')
+      .replace(/&amp;/g, '&')
+      .replace(/&quot;/g, '"');
+  const escapeAttr = (value: string, quote: string): string => {
+    let escaped = value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    escaped = quote === '"' ? escaped.replace(/"/g, '&quot;') : escaped.replace(/'/g, '&#39;');
+    return escaped;
+  };
+  const extractFilePathFromProxyURL = (raw: string): string => {
+    const decoded = decodeProviderURL(raw);
+    try {
+      const parsed = new URL(decoded, 'http://lexcog.local');
+      if (parsed.pathname === '/files') {
+        return parsed.searchParams.get('file_path') || decoded;
+      }
+    } catch {
+      // fall through and keep the original URL
+    }
+    return decoded;
+  };
+  const protect = (_m: string, before: string, quote: string, src: string, after: string): string => {
+    const decodedSrc = decodeProviderURL(src);
+    const protectedSrc = decodedSrc.startsWith('/files?') || decodedSrc.includes('/files?')
+      ? extractFilePathFromProxyURL(decodedSrc)
+      : decodedSrc;
+    const stripExistingProtectedSrc = (attrs: string): string =>
+      attrs.replace(/\sdata-protected-src=(["']).*?\1/gi, '');
+    return `<img${stripExistingProtectedSrc(before)} data-protected-src=${quote}${escapeAttr(protectedSrc, quote)}${quote}${stripExistingProtectedSrc(after)}>`;
+  };
+
+  html = html.replace(
+    /<img\b([^>]*?)\ssrc=(["'])((?:https?:\/\/[^"']+)?\/files\?[^"']*file_path=[^"']*)\2([^>]*)>/gi,
+    protect,
+  );
+  return html.replace(
+    /<img\b([^>]*?)\ssrc=(["'])((?:local|minio|cos|tos|s3|oss|ks3|obs):(?:\/\/|&#x2f;&#x2f;|&#47;&#47;)[^"']+)\2([^>]*)>/gi,
+    protect,
+  );
+}
+
+/**
+ * 转义 HTML 特殊字符
+ * @param text 需要转义的文本
+ * @returns 转义后的文本
+ */
+export function escapeHTML(text: string): string {
+  if (!text || typeof text !== 'string') {
+    return '';
+  }
+  
+  const map: { [key: string]: string } = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#x27;',
+    '/': '&#x2F;',
+    '`': '&#x60;',
+    '=': '&#x3D;'
+  };
+  
+  return text.replace(/[&<>"'`=\/]/g, (s) => map[s]);
+}
+
+/**
+ * 验证 URL 是否安全
+ * @param url 需要验证的 URL
+ * @returns 是否为安全 URL
+ */
+export function isValidURL(url: string): boolean {
+  if (!url || typeof url !== 'string') {
+    return false;
+  }
+  const trimmed = url.trim();
+  if (!trimmed) {
+    return false;
+  }
+
+  // 允许以 / 开头的站内相对路径（如本地存储 /files/images/xxx.jpg）
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+    return true;
+  }
+
+  // 允许 provider:// 形式，由前端后续鉴权拉取并替换为 blob URL
+  if (/^(local|minio|cos|tos|s3|oss|ks3|obs):\/\/\S+$/i.test(trimmed)) {
+    return true;
+  }
+  
+  try {
+    const urlObj = new URL(trimmed);
+    return ['http:', 'https:'].includes(urlObj.protocol);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * 安全地处理 Markdown 内容
+ * @param markdown Markdown 文本
+ * @returns 安全的 HTML 字符串
+ */
+export function safeMarkdownToHTML(markdown: string): string {
+  if (!markdown || typeof markdown !== 'string') {
+    return '';
+  }
+  
+  // 首先转义可能的 HTML 标签
+  const escapedMarkdown = markdown
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+    .replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, '')
+    .replace(/<object\b[^<]*(?:(?!<\/object>)<[^<]*)*<\/object>/gi, '')
+    .replace(/<embed\b[^<]*(?:(?!<\/embed>)<[^<]*)*<\/embed>/gi, '');
+  
+  return escapedMarkdown;
+}
+
+/**
+ * 清理用户输入
+ * @param input 用户输入
+ * @returns 清理后的安全输入
+ */
+export function sanitizeUserInput(input: string): string {
+  if (!input || typeof input !== 'string') {
+    return '';
+  }
+  
+  // 移除控制字符
+  let cleaned = input.replace(/[\x00-\x1F\x7F-\x9F]/g, '');
+  
+  // 限制长度
+  if (cleaned.length > 10000) {
+    cleaned = cleaned.substring(0, 10000);
+  }
+  
+  return cleaned.trim();
+}
+
+/**
+ * 验证图片 URL 是否安全
+ * @param url 图片 URL
+ * @returns 是否为安全的图片 URL
+ */
+export function isValidImageURL(url: string): boolean {
+  if (!isValidURL(url)) {
+    return false;
+  }
+  
+  return true;
+}
+
+/**
+ * 创建安全的图片元素
+ * @param src 图片源
+ * @param alt 替代文本
+ * @param title 标题
+ * @returns 安全的图片 HTML
+ */
+export function createSafeImage(src: string, alt: string = '', title: string = ''): string {
+  if (!isValidImageURL(src)) {
+    return '';
+  }
+  
+  // src is validated by isValidImageURL; keep URL structure unchanged.
+  // Only escape quotes to avoid breaking attributes.
+  const safeSrc = src.replace(/"/g, '&quot;');
+  const safeAlt = escapeHTML(alt);
+  const safeTitle = escapeHTML(title);
+  
+  return `<img src="${safeSrc}" alt="${safeAlt}" title="${safeTitle}" class="markdown-image" style="max-width: 100%; height: auto;">`;
+}
+
+const protectedFileBlobCache = new Map<string, string>();
+// Throttle retries of failed file fetches. During streaming the same markdown
+// is re-rendered on every chunk, producing brand-new <img> elements (so the
+// per-element `authHydrated` flag is reset each time). Without throttling a
+// not-yet-generated file (404) would be re-requested on every chunk. We record
+// the last failure time per URL and skip re-fetching within a cooldown window,
+// while still allowing a later attempt once the file becomes available.
+const protectedFileFailureCache = new Map<string, number>();
+const protectedFileInflight = new Set<string>();
+const PROTECTED_FILE_RETRY_COOLDOWN_MS = 5000;
+
+function getProtectedFileRequestHeaders(): Record<string, string> {
+  const headers: Record<string, string> = {};
+  try {
+    const token = (readStorage(STORAGE_KEYS.token, [LEGACY_STORAGE_KEYS.token]) || '').trim();
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
+    }
+
+    const selectedTenantId = readValidSelectedTenantHeader();
+    if (selectedTenantId) {
+      // Always attach when a selected tenant is set. Same rationale as
+      // utils/request.ts / api/chat/streame.ts: the
+      // "selectedTenantId === defaultTenantId → skip" short-circuit
+      // silently drops the header whenever any code path writes the
+      // active tenant into the local tenant snapshot, leaving authenticated file
+      // fetches landing on the home tenant.
+      headers['X-Tenant-ID'] = selectedTenantId;
+    }
+  } catch {
+    // ignore localStorage read errors
+  }
+  return headers;
+}
+
+/**
+ * 将 Markdown 里通过 /files 代理的图片，改为用带鉴权 Header 的 fetch 拉取后再显示。
+ * 用于避免在 URL 中暴露 token。
+ */
+/**
+ * 清除失败重试冷却记录。在流式结束等场景调用，让此前因文件尚未生成而 404
+ * 的图片可以立即重新尝试加载，而无需等待冷却窗口结束。
+ */
+export function clearProtectedFileFailureCache(): void {
+  protectedFileFailureCache.clear();
+}
+
+export async function hydrateProtectedFileImages(root: ParentNode | null | undefined): Promise<void> {
+  if (!root || typeof window === 'undefined') {
+    return;
+  }
+
+  const images = root.querySelectorAll<HTMLImageElement>(
+    'img[data-protected-src], img[src^="/files?"], img[src*="/files?"][src*="file_path="], img[src^="local://"], img[src^="minio://"], img[src^="cos://"], img[src^="tos://"], img[src^="s3://"], img[src^="oss://"], img[src^="ks3://"], img[src^="obs://"]',
+  );
+  if (!images.length) {
+    return;
+  }
+
+  const headers = getProtectedFileRequestHeaders();
+
+  await Promise.all(Array.from(images).map(async (img) => {
+    const protectedSrc = (img.getAttribute('data-protected-src') || '').trim();
+    const src = (img.getAttribute('src') || '').trim();
+    const sourceURL = protectedSrc || src;
+    if (!sourceURL) {
+      return;
+    }
+    if (img.dataset.authHydrated === '1') {
+      return;
+    }
+    img.dataset.authHydrated = '1';
+
+    const isProviderScheme = STORAGE_PROVIDER_SCHEME_RE.test(sourceURL);
+    const requestURL = isProviderScheme
+      ? `/files?${new URLSearchParams({ file_path: sourceURL }).toString()}`
+      : normalizeProtectedFileProxyURL(sourceURL);
+
+    if (!requestURL.startsWith('/files?') || !requestURL.includes('file_path=')) {
+      img.dataset.authHydrated = '0';
+      return;
+    }
+
+    const cachedBlobURL = protectedFileBlobCache.get(requestURL);
+    if (cachedBlobURL) {
+      img.src = cachedBlobURL;
+      return;
+    }
+
+    // Skip while a fetch for the same URL is already in flight, or while the
+    // last attempt failed recently. Allow a fresh attempt to fix the element.
+    if (protectedFileInflight.has(requestURL)) {
+      img.dataset.authHydrated = '0';
+      return;
+    }
+    const lastFailure = protectedFileFailureCache.get(requestURL);
+    if (lastFailure !== undefined && Date.now() - lastFailure < PROTECTED_FILE_RETRY_COOLDOWN_MS) {
+      img.dataset.authHydrated = '0';
+      return;
+    }
+
+    protectedFileInflight.add(requestURL);
+    try {
+      const resp = await fetch(requestURL, {
+        method: 'GET',
+        headers,
+        credentials: 'include',
+      });
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status}`);
+      }
+      const blob = await resp.blob();
+      const blobURL = URL.createObjectURL(blob);
+      protectedFileBlobCache.set(requestURL, blobURL);
+      protectedFileFailureCache.delete(requestURL);
+      img.src = blobURL;
+      if (protectedSrc) {
+        img.removeAttribute('data-protected-src');
+      }
+    } catch (error) {
+      console.warn('[security] hydrateProtectedFileImages failed:', error);
+      protectedFileFailureCache.set(requestURL, Date.now());
+      img.dataset.authHydrated = '0';
+    } finally {
+      protectedFileInflight.delete(requestURL);
+    }
+  }));
+}
+
+function normalizeProtectedFileProxyURL(sourceURL: string): string {
+  if (sourceURL.startsWith('/files?')) {
+    return sourceURL;
+  }
+  try {
+    const parsed = new URL(sourceURL, window.location.origin);
+    if (parsed.pathname === '/files' && parsed.searchParams.has('file_path')) {
+      return `${parsed.pathname}?${parsed.searchParams.toString()}`;
+    }
+  } catch {
+    // fall through and let the caller reject it
+  }
+  return sourceURL;
+}

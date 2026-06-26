@@ -1,0 +1,8 @@
+LexCog V2 Dedicated Cloud Preflight
+environment=staging
+command=bash scripts/lex-v2-dedicated-cloud-check.sh --env-file .env --live --strict
+[PASS] Docker Compose configuration renders successfully
+[PASS] App health endpoint is reachable: https://staging.example.invalid/health
+[PASS] PostgreSQL is reachable via psql
+[PASS] Tenant RBAC enforcement flag: WEKNORA_TENANT_ENABLE_RBAC=true
+[PASS] Preflight completed with 0 warning(s)

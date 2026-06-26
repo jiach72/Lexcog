@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-06-19T08:03:31.206377Z",
+  "checks": [
+    {
+      "name": "webcrawler_sitemap_resources",
+      "status": "pass",
+      "details": "expanded sitemap into resources: guide, policy"
+    },
+    {
+      "name": "webcrawler_incremental_and_failure_visibility",
+      "status": "pass",
+      "details": "incremental skips unchanged successful pages and preserves failed fetch metadata"
+    },
+    {
+      "name": "filesystem_full_and_incremental_sync",
+      "status": "pass",
+      "details": "full sync filters file types; incremental sync returns only files newer than cursor"
+    },
+    {
+      "name": "filesystem_allowlist_boundary",
+      "status": "pass",
+      "details": "root outside allowed_roots rejected"
+    },
+    {
+      "name": "connector_retry_flow_evidence",
+      "status": "pass",
+      "details": "failed and partial logs are retryable; new running sync log created; original failure preserved; retry audit marker emitted"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0
+  }
+}

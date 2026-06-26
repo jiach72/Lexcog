@@ -1,0 +1,19 @@
+{
+  "fixture": true,
+  "ok": true,
+  "issues": [],
+  "warnings": [],
+  "summary": {
+    "tenant_members": 3,
+    "knowledge_bases": 2,
+    "data_sources": 2,
+    "connector_sync_states": 2,
+    "documents": 4,
+    "permission_policies": 3,
+    "template_enablements": 2,
+    "generated_agents": 2,
+    "answer_feedback_records": 2,
+    "no_answer_records": 2,
+    "commercial_audit_logs": 4
+  }
+}

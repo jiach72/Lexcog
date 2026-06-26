@@ -1,0 +1,21 @@
+{
+  "ops_dashboard": {
+    "status": "pass",
+    "tenant_id": 7
+  },
+  "backend_reconciliation": {
+    "status": "pass",
+    "matched_fields": [
+      "qa_count",
+      "no_answer_count",
+      "answer_feedback_count",
+      "connector_metrics"
+    ]
+  },
+  "audit_filter": {
+    "status": "pass",
+    "action": "lex.permission_changed",
+    "outcome": "success",
+    "actor": "admin-1"
+  }
+}

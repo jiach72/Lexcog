@@ -1,0 +1,364 @@
+{
+  "generated_at": "2026-06-19T07:54:10.231Z",
+  "base_url": "http://127.0.0.1:5173",
+  "screenshot": "output/playwright/lex-v2-ops-dashboard.png",
+  "assertions": {
+    "selectedTenantLoaded": true,
+    "permissionPolicySaved": true,
+    "permissionMembershipSaved": true,
+    "templateEnabled": true,
+    "auditQueriedForTenant": true,
+    "auditFilteredByActionOutcomeActor": true,
+    "connectorMetricsVisible": true
+  },
+  "request_count": 46,
+  "relevant_requests": [
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/ops-dashboard",
+      "query": {
+        "period": "2026-06",
+        "limit": "5"
+      },
+      "body": null,
+      "response": {
+        "data": {
+          "summary": {
+            "connector_count": 3,
+            "connector_failed_count": 1,
+            "connector_running_count": 1
+          },
+          "connector_metrics": [
+            {
+              "status": "active",
+              "count": 1
+            },
+            {
+              "status": "syncing",
+              "count": 1
+            },
+            {
+              "status": "error",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/agent-templates",
+      "query": {},
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/tenants",
+      "query": {
+        "period": "2026-06",
+        "limit": "20"
+      },
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/leads",
+      "query": {
+        "limit": "20"
+      },
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/answer-feedback",
+      "query": {
+        "limit": "20"
+      },
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/audit-logs",
+      "query": {
+        "limit": "20"
+      },
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/tenants/7/subscription",
+      "query": {},
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/ops-dashboard",
+      "query": {
+        "tenant_id": "7",
+        "period": "2026-06",
+        "limit": "5"
+      },
+      "body": null,
+      "response": {
+        "data": {
+          "summary": {
+            "connector_count": 3,
+            "connector_failed_count": 1,
+            "connector_running_count": 1
+          },
+          "connector_metrics": [
+            {
+              "status": "active",
+              "count": 1
+            },
+            {
+              "status": "syncing",
+              "count": 1
+            },
+            {
+              "status": "error",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/agent-template-enablement",
+      "query": {
+        "tenant_id": "7"
+      },
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/permissions/departments",
+      "query": {
+        "tenant_id": "7"
+      },
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/permissions/projects",
+      "query": {
+        "tenant_id": "7"
+      },
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/permissions/memberships",
+      "query": {
+        "tenant_id": "7",
+        "user_id": "user-42"
+      },
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/permissions/policies",
+      "query": {
+        "tenant_id": "7"
+      },
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/audit-logs",
+      "query": {
+        "tenant_id": "7",
+        "limit": "20"
+      },
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/answer-feedback",
+      "query": {
+        "tenant_id": "7",
+        "limit": "20"
+      },
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/tenants/7/usage",
+      "query": {
+        "period": "2026-06"
+      },
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/lex/admin/permissions/memberships",
+      "query": {},
+      "body": {
+        "tenant_id": 7,
+        "user_id": "user-42",
+        "subject_type": "department",
+        "subject_id": "dept-legal"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/permissions/departments",
+      "query": {
+        "tenant_id": "7"
+      },
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/permissions/projects",
+      "query": {
+        "tenant_id": "7"
+      },
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/permissions/memberships",
+      "query": {
+        "tenant_id": "7",
+        "user_id": "user-42"
+      },
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/permissions/policies",
+      "query": {
+        "tenant_id": "7"
+      },
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/lex/admin/permissions/policies",
+      "query": {},
+      "body": {
+        "tenant_id": 7,
+        "subject_type": "user",
+        "subject_id": "user-42",
+        "resource_type": "knowledge_base",
+        "resource_id": "kb-contract",
+        "permission": "read",
+        "effect": "allow"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/permissions/departments",
+      "query": {
+        "tenant_id": "7"
+      },
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/permissions/projects",
+      "query": {
+        "tenant_id": "7"
+      },
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/permissions/memberships",
+      "query": {
+        "tenant_id": "7",
+        "user_id": "user-42"
+      },
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/permissions/policies",
+      "query": {
+        "tenant_id": "7"
+      },
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/lex/admin/agent-templates/enable",
+      "query": {},
+      "body": {
+        "tenant_id": 7,
+        "template_code": "training",
+        "knowledge_base_id": "kb-training"
+      },
+      "response": {
+        "data": {
+          "id": 3,
+          "tenant_id": 7,
+          "template_code": "training",
+          "knowledge_base_id": "kb-training",
+          "agent_id": "agent-training-enabled",
+          "status": "enabled",
+          "generated_agent_contract": {
+            "id": "agent-training-enabled",
+            "name": "Training Knowledge Assistant",
+            "agent_mode": "smart-reasoning",
+            "agent_type": "rag-qa",
+            "template_code": "training",
+            "knowledge_base_id": "kb-training",
+            "knowledge_base_fingerprint": "sha256:kb-training-agent-binding",
+            "prompt_fingerprint": "sha256:training-template-prompt-v1",
+            "allowed_tools_fingerprint": "sha256:training-template-tools-v1",
+            "suggested_prompt_fingerprint": "sha256:training-template-suggestions-v1",
+            "runnable_by_viewer": true,
+            "status": "enabled"
+          }
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/ops-dashboard",
+      "query": {
+        "tenant_id": "7",
+        "period": "2026-06",
+        "limit": "5"
+      },
+      "body": null,
+      "response": {
+        "data": {
+          "summary": {
+            "connector_count": 3,
+            "connector_failed_count": 1,
+            "connector_running_count": 1
+          },
+          "connector_metrics": [
+            {
+              "status": "active",
+              "count": 1
+            },
+            {
+              "status": "syncing",
+              "count": 1
+            },
+            {
+              "status": "error",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lex/admin/audit-logs",
+      "query": {
+        "tenant_id": "7",
+        "action": "lex.permission_changed",
+        "outcome": "success",
+        "actor": "admin-1",
+        "limit": "20"
+      },
+      "body": null
+    }
+  ]
+}

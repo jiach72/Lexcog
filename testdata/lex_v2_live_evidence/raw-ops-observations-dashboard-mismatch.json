@@ -1,0 +1,81 @@
+{
+  "ops_dashboard_response": {
+    "success": true,
+    "data": {
+      "summary": {
+        "question_count": 41,
+        "no_answer_count": 3,
+        "answer_feedback_count": 9,
+        "connector_count": 4
+      },
+      "connector_metrics": [
+        {
+          "status": "active",
+          "count": 2
+        },
+        {
+          "status": "syncing",
+          "count": 1
+        },
+        {
+          "status": "error",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "backend_reconciliation": {
+    "qa_count": {
+      "dashboard": 42,
+      "backend": 42
+    },
+    "no_answer_count": {
+      "dashboard": 3,
+      "backend": 3
+    },
+    "answer_feedback_count": {
+      "dashboard": 9,
+      "backend": 9
+    },
+    "connector_metrics": {
+      "dashboard": [
+        {
+          "status": "active",
+          "count": 2
+        },
+        {
+          "status": "syncing",
+          "count": 1
+        },
+        {
+          "status": "error",
+          "count": 1
+        }
+      ],
+      "backend": [
+        {
+          "status": "active",
+          "count": 2
+        },
+        {
+          "status": "syncing",
+          "count": 1
+        },
+        {
+          "status": "error",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "audit_filter_response": {
+    "success": true,
+    "data": [
+      {
+        "action": "lex.permission_changed",
+        "outcome": "success",
+        "actor_user_id": "admin-1"
+      }
+    ]
+  }
+}

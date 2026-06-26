@@ -1,0 +1,356 @@
+{
+  "tenant": {
+    "id": "dedicated-tenant-7",
+    "slug": "acme-legal",
+    "name": "Acme Legal"
+  },
+  "subscription": {
+    "plan_code": "enterprise",
+    "quota_json": {
+      "users": 200,
+      "storage_bytes": 1099511627776
+    }
+  },
+  "tenant_members": [
+    {
+      "user_id": "admin-legal",
+      "email": "admin.legal@example.com",
+      "name": "Legal Admin",
+      "role": "owner",
+      "status": "active"
+    },
+    {
+      "user_id": "user-rnd-1",
+      "email": "rnd.one@example.com",
+      "name": "R&D Member",
+      "role": "member",
+      "status": "active"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "id": "kb-contract",
+      "name": "Contract Center",
+      "type": "document",
+      "description": "Contract policy and playbook",
+      "vector_store_id": "dedicated-qdrant",
+      "chunking_config": {
+        "strategy": "heading",
+        "chunk_size": 800
+      }
+    },
+    {
+      "id": "kb-rnd",
+      "name": "R&D Playbook",
+      "type": "document",
+      "description": "Engineering process knowledge"
+    }
+  ],
+  "data_sources": [
+    {
+      "id": "ds-contract-web",
+      "knowledge_base_id": "kb-contract",
+      "name": "Contract Portal",
+      "type": "web_crawler",
+      "sync_mode": "incremental",
+      "sync_schedule": "0 */6 * * *",
+      "status": "active",
+      "scope_fingerprint": "sha256:contract-portal-scope",
+      "credentials_configured": true,
+      "config_public": {
+        "allowed_hosts": ["contracts.acme-dedicated.example.com"],
+        "sitemap_url": "https://contracts.acme-dedicated.example.com/sitemap.xml"
+      }
+    },
+    {
+      "id": "ds-rnd-files",
+      "knowledge_base_id": "kb-rnd",
+      "name": "R&D File Drop",
+      "type": "file_system",
+      "sync_mode": "incremental",
+      "sync_schedule": "0 2 * * *",
+      "status": "active",
+      "scope_fingerprint": "sha256:rnd-files-scope",
+      "credentials_configured": true,
+      "config_public": {
+        "root_path": "/mnt/dedicated/rnd",
+        "include_extensions": [".md", ".pdf"]
+      }
+    }
+  ],
+  "connector_sync_states": [
+    {
+      "data_source_id": "ds-contract-web",
+      "last_sync_status": "success",
+      "last_success_at": "2026-06-01T09:30:00Z",
+      "cursor_fingerprint": "sha256:web-cursor-20260601",
+      "latest_log_status": "success",
+      "latest_log_retryable": false,
+      "latest_failure": {},
+      "total_items_synced": 42
+    },
+    {
+      "data_source_id": "ds-rnd-files",
+      "last_sync_status": "partial",
+      "last_success_at": "2026-06-01T08:10:00Z",
+      "cursor_fingerprint": "sha256:file-cursor-20260601",
+      "latest_log_status": "partial",
+      "latest_log_retryable": true,
+      "latest_failure": {
+        "code": "permission_denied",
+        "resource": "/mnt/saas/rnd/private/roadmap.pdf"
+      },
+      "total_items_synced": 18
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-contract-policy",
+      "knowledge_base_id": "kb-contract",
+      "title": "Contract Approval Policy.pdf",
+      "source_type": "file",
+      "checksum": "sha256:contract-policy",
+      "parse_status": "completed",
+      "storage_provider": "s3"
+    },
+    {
+      "id": "doc-rnd-release",
+      "knowledge_base_id": "kb-rnd",
+      "title": "Release Checklist.md",
+      "source_type": "web",
+      "checksum": "sha256:rnd-release",
+      "parse_status": "completed",
+      "storage_provider": "webcrawler"
+    }
+  ],
+  "manual_knowledge_items": [
+    {
+      "id": "manual-contract-fallback",
+      "knowledge_base_id": "kb-contract",
+      "title": "Fallback Clause Playbook",
+      "content_fingerprint": "sha256:manual-contract-fallback-v1",
+      "tag_fingerprint": "sha256:legal-playbook-tags",
+      "parse_status": "completed"
+    },
+    {
+      "id": "manual-rnd-oncall",
+      "knowledge_base_id": "kb-rnd",
+      "title": "On-call Release Notes",
+      "content_fingerprint": "sha256:manual-rnd-oncall-v1",
+      "tag_fingerprint": "sha256:rnd-oncall-tags",
+      "parse_status": "completed"
+    }
+  ],
+  "faq_entries": [
+    {
+      "id": "faq-contract-liability",
+      "knowledge_base_id": "kb-contract",
+      "standard_question": "Can we accept uncapped liability?",
+      "answer_fingerprint": "sha256:faq-contract-liability-answer",
+      "similar_question_fingerprint": "sha256:faq-contract-liability-similar",
+      "tag_fingerprint": "sha256:legal-faq-tags",
+      "enabled": true,
+      "recommended": true
+    },
+    {
+      "id": "faq-rnd-release-owner",
+      "knowledge_base_id": "kb-rnd",
+      "standard_question": "Who signs off a release?",
+      "answer_fingerprint": "sha256:faq-rnd-release-owner-answer",
+      "similar_question_fingerprint": "sha256:faq-rnd-release-owner-similar",
+      "tag_fingerprint": "sha256:rnd-faq-tags",
+      "enabled": true,
+      "recommended": false
+    }
+  ],
+  "wiki_pages": [
+    {
+      "id": "wiki-contract-approval",
+      "knowledge_base_id": "kb-contract",
+      "slug": "contract/approval-flow",
+      "title": "Contract Approval Flow",
+      "page_type": "process",
+      "status": "published",
+      "content_fingerprint": "sha256:wiki-contract-approval-v1",
+      "source_ref_fingerprint": "sha256:wiki-contract-source-refs"
+    },
+    {
+      "id": "wiki-rnd-release",
+      "knowledge_base_id": "kb-rnd",
+      "slug": "release/checklist",
+      "title": "Release Checklist",
+      "page_type": "guide",
+      "status": "published",
+      "content_fingerprint": "sha256:wiki-rnd-release-v1",
+      "source_ref_fingerprint": "sha256:wiki-rnd-source-refs"
+    }
+  ],
+  "permission_subject_memberships": [
+    {
+      "user_id": "user-legal-1",
+      "subject_type": "department",
+      "subject_id": "legal"
+    },
+    {
+      "user_id": "user-rnd-1",
+      "subject_type": "project",
+      "subject_id": "project-phoenix"
+    }
+  ],
+  "permission_policies": [
+    {
+      "subject_type": "department",
+      "subject_id": "legal",
+      "resource_type": "knowledge_base",
+      "resource_id": "kb-contract",
+      "permission": "read",
+      "effect": "allow"
+    },
+    {
+      "subject_type": "project",
+      "subject_id": "project-phoenix",
+      "resource_type": "document",
+      "resource_id": "doc-rnd-release",
+      "permission": "read",
+      "effect": "deny"
+    }
+  ],
+  "template_enablements": [
+    {
+      "template_code": "contract",
+      "knowledge_base_id": "kb-contract",
+      "agent_id": "agent-contract-dedicated",
+      "status": "enabled"
+    },
+    {
+      "template_code": "research",
+      "knowledge_base_id": "kb-rnd",
+      "agent_id": "agent-rnd-dedicated",
+      "status": "enabled"
+    }
+  ],
+  "generated_agents": [
+    {
+      "id": "agent-contract-dedicated",
+      "name": "Contract Review Assistant",
+      "agent_mode": "smart-reasoning",
+      "agent_type": "rag-qa",
+      "template_code": "contract",
+      "knowledge_base_id": "kb-contract",
+      "knowledge_base_fingerprint": "sha256:kb-contract-agent-binding",
+      "prompt_fingerprint": "sha256:contract-template-prompt-v1",
+      "allowed_tools_fingerprint": "sha256:contract-template-tools-v1",
+      "suggested_prompt_fingerprint": "sha256:contract-template-suggestions-v1",
+      "runnable_by_viewer": true,
+      "status": "enabled",
+      "created_by": "admin-legal"
+    },
+    {
+      "id": "agent-rnd-dedicated",
+      "name": "Research Knowledge Assistant",
+      "agent_mode": "smart-reasoning",
+      "agent_type": "hybrid-rag-wiki",
+      "template_code": "research",
+      "knowledge_base_id": "kb-rnd",
+      "knowledge_base_fingerprint": "sha256:kb-rnd-agent-binding",
+      "prompt_fingerprint": "sha256:research-template-prompt-v1",
+      "allowed_tools_fingerprint": "sha256:research-template-tools-v1",
+      "suggested_prompt_fingerprint": "sha256:research-template-suggestions-v1",
+      "runnable_by_viewer": true,
+      "status": "enabled",
+      "created_by": "admin-rnd"
+    }
+  ],
+  "sample_questions": [
+    {
+      "knowledge_base_id": "kb-contract",
+      "question": "Who can approve non-standard liability clauses?",
+      "expected_citation_id": "doc-contract-policy",
+      "last_result": "passed"
+    },
+    {
+      "knowledge_base_id": "kb-rnd",
+      "question": "What must be checked before release?",
+      "expected_citation_id": "doc-rnd-release",
+      "last_result": "passed"
+    }
+  ],
+  "answer_feedback_records": [
+    {
+      "id": "dedicated-feedback-contract-citation",
+      "tenant_user_id": "user-legal-1",
+      "session_id": "sess-contract-1",
+      "assistant_message_id": "msg-contract-a1",
+      "knowledge_base_id": "kb-contract",
+      "rating": "unhelpful",
+      "reason": "citation_missing",
+      "comment_fingerprint": "sha256:feedback-contract-citation-comment",
+      "is_fallback": false,
+      "created_at": "2026-06-01T11:00:00Z"
+    },
+    {
+      "id": "dedicated-feedback-rnd-helpful",
+      "tenant_user_id": "user-rnd-1",
+      "session_id": "sess-rnd-1",
+      "assistant_message_id": "msg-rnd-a1",
+      "knowledge_base_id": "kb-rnd",
+      "rating": "helpful",
+      "reason": "complete_answer",
+      "comment_fingerprint": "sha256:feedback-rnd-helpful-comment",
+      "is_fallback": false,
+      "created_at": "2026-06-01T11:05:00Z"
+    }
+  ],
+  "no_answer_records": [
+    {
+      "id": "dedicated-no-answer-contract-legacy",
+      "tenant_user_id": "user-legal-1",
+      "session_id": "sess-contract-2",
+      "assistant_message_id": "msg-contract-a2",
+      "knowledge_base_id": "kb-contract",
+      "question_fingerprint": "sha256:no-answer-contract-legacy-question",
+      "fallback_reason": "no_relevant_context",
+      "status": "open",
+      "created_at": "2026-06-01T11:10:00Z"
+    },
+    {
+      "id": "dedicated-no-answer-rnd-owner",
+      "tenant_user_id": "user-rnd-1",
+      "session_id": "sess-rnd-2",
+      "assistant_message_id": "msg-rnd-a2",
+      "knowledge_base_id": "kb-rnd",
+      "question_fingerprint": "sha256:no-answer-rnd-owner-question",
+      "fallback_reason": "insufficient_citation",
+      "status": "triaged",
+      "created_at": "2026-06-01T11:15:00Z"
+    }
+  ],
+  "commercial_audit_logs": [
+    {
+      "id": "dedicated-audit-permission-allow",
+      "occurred_at": "2026-06-01T10:00:00Z",
+      "action": "lex.permission_policy_upserted",
+      "outcome": "success",
+      "actor_id": "admin-legal",
+      "target_type": "knowledge_base",
+      "target_id": "kb-contract",
+      "knowledge_base_id": "kb-contract"
+    },
+    {
+      "id": "dedicated-audit-template-enabled",
+      "occurred_at": "2026-06-01T10:05:00Z",
+      "action": "lex.agent_template_enabled",
+      "outcome": "success",
+      "actor_id": "admin-rnd",
+      "target_type": "agent_template",
+      "target_id": "research",
+      "knowledge_base_id": "kb-rnd"
+    }
+  ],
+  "ops_metrics": {
+    "no_answer_count": 3,
+    "answer_feedback_count": 12,
+    "unhelpful_feedback_count": 2,
+    "enabled_agent_template_count": 2
+  }
+}

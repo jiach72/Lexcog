@@ -1,0 +1,16 @@
+{
+  "ops_dashboard": {
+    "status": "pass",
+    "tenant_id": 7
+  },
+  "backend_reconciliation": {
+    "status": "fail",
+    "matched_fields": [
+      "qa_count"
+    ]
+  },
+  "audit_filter": {
+    "status": "missing",
+    "notes": "TODO: fill real audit filter evidence"
+  }
+}

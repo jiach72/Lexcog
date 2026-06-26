@@ -1,0 +1,13 @@
+{
+  "ok": false,
+  "issues": [
+    {
+      "severity": "error",
+      "area": "knowledge_bases",
+      "message": "knowledge_bases missing in target manifest"
+    }
+  ],
+  "summary": {
+    "tenant_members": 0
+  }
+}

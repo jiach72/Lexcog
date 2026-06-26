@@ -1,0 +1,17 @@
+{
+  "fixture": true,
+  "webcrawler_sync": {
+    "status": "pass",
+    "synced_items": 12
+  },
+  "filesystem_sync": {
+    "status": "pass",
+    "synced_items": 8
+  },
+  "retry_flow": {
+    "status": "pass",
+    "source_log_status": "failed",
+    "new_log_status": "running",
+    "audit_marker": "lex.connector_retry_requested"
+  }
+}

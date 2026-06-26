@@ -1,0 +1,14 @@
+{
+  "webcrawler_sync": {
+    "status": "pass",
+    "synced_items": 0
+  },
+  "filesystem_sync": {
+    "status": "fail",
+    "synced_items": 0
+  },
+  "retry_flow": {
+    "status": "missing",
+    "source_log_status": "failed"
+  }
+}

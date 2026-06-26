@@ -1,0 +1,39 @@
+{
+  "webcrawler_sync": {
+    "source_type": "webcrawler",
+    "sync_log": {
+      "status": "success",
+      "items_created": 0,
+      "items_updated": 0,
+      "items_deleted": 0,
+      "items_skipped": 6
+    }
+  },
+  "filesystem_sync": {
+    "source_type": "filesystem",
+    "sync_log": {
+      "status": "success",
+      "items_created": 0,
+      "items_updated": 0,
+      "items_deleted": 0,
+      "items_skipped": 4
+    }
+  },
+  "retry_flow": {
+    "source_log": {
+      "id": "sync-failed-1",
+      "status": "failed"
+    },
+    "retry_log": {
+      "id": "sync-retry-1",
+      "status": "running"
+    },
+    "audit_logs": [
+      {
+        "action": "lex.connector_retry_requested",
+        "outcome": "success",
+        "target_id": "sync-failed-1"
+      }
+    ]
+  }
+}

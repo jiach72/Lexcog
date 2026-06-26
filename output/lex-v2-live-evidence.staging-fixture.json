@@ -1,0 +1,77 @@
+{
+  "scope": "lex-v2-live-evidence",
+  "environment": {
+    "name": "lexcog-v2-staging-fixture",
+    "type": "staging",
+    "tenant_slug": "acme-legal",
+    "executed_at": "2026-06-19T10:20:14.557Z"
+  },
+  "gates": {
+    "customer_or_staging_live_preflight": {
+      "status": "pass",
+      "command": "bash scripts/lex-v2-dedicated-cloud-check.sh --env-file .env --live --strict",
+      "executed_at": "2026-06-19T08:31:00.000Z",
+      "summary": "bash scripts/lex-v2-dedicated-cloud-check.sh completed with --live and --strict on staging.",
+      "artifacts": [
+        {
+          "path": "output/live-evidence-staging-fixture/live-preflight.txt",
+          "required": true
+        }
+      ]
+    },
+    "real_tenant_migration_dry_run": {
+      "status": "pass",
+      "command": "node scripts/lex-v2-migration-dry-run.mjs --source source-manifest.json --target target-manifest.json --json",
+      "executed_at": "2026-06-19T08:40:00.000Z",
+      "summary": "node scripts/lex-v2-migration-dry-run.mjs compared real tenant manifests with --source and --target.",
+      "artifacts": [
+        {
+          "path": "output/live-evidence-staging-fixture/migration-dry-run.json",
+          "required": true
+        }
+      ]
+    },
+    "real_connector_sync_and_retry": {
+      "status": "pass",
+      "command": "delivery-runbook connector sync validation",
+      "executed_at": "2026-06-19T08:50:00.000Z",
+      "summary": "real WebCrawler sync, real filesystem sync, and failed or partial retry were validated on staging.",
+      "artifacts": [
+        {
+          "path": "output/live-evidence-staging-fixture/connector-sync-and-retry.json",
+          "required": true
+        }
+      ]
+    },
+    "real_ops_dashboard_backend_reconciliation": {
+      "status": "pass",
+      "command": "delivery-runbook ops dashboard reconciliation",
+      "executed_at": "2026-06-19T09:00:00.000Z",
+      "summary": "ops dashboard, backend reconciliation, and audit filter evidence matched staging records.",
+      "artifacts": [
+        {
+          "path": "output/live-evidence-staging-fixture/ops-reconciliation.json",
+          "required": true
+        }
+      ]
+    },
+    "full_cgo_docreader_platform_test_rerun": {
+      "status": "pass",
+      "command": "CGO_ENABLED=1 go test ./...",
+      "executed_at": "2026-06-19T09:30:00.000Z",
+      "summary": "CGO_ENABLED=1 go test ./... completed with DocReader running in the platform test environment.",
+      "artifacts": [
+        {
+          "path": "output/live-evidence-staging-fixture/full-go-test.txt",
+          "required": true
+        }
+      ]
+    }
+  },
+  "signoff": {
+    "owner": "delivery@example.com",
+    "accepted_at": "2026-06-19T10:00:00.000Z",
+    "notes": "Synthetic staging fixture generated under output/ to validate live evidence packaging; not customer evidence."
+  },
+  "synthetic": true
+}

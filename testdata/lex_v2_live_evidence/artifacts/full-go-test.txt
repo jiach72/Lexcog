@@ -1,0 +1,12 @@
+CGO_ENABLED=1 go test ./...
+DocReader endpoint=localhost:50051 reachable
+platform bindings=sqlite-vec duckdb available
+ok ./internal/application/repository 10.111s
+ok ./internal/application/service 12.345s
+ok ./internal/handler 8.901s
+ok ./internal/handler/session 4.222s
+ok ./internal/middleware 3.333s
+ok ./internal/router 2.444s
+ok ./internal/datasource/connector/webcrawler 1.555s
+ok ./internal/datasource/connector/filesystem 1.666s
+PASS

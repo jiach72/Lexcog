@@ -1,0 +1,4 @@
+LexCog V2 Dedicated Cloud Preflight
+JWT_SECRET=super-secret-live-token
+[FAIL] App health endpoint is not reachable
+[PASS] Preflight completed with 1 warning(s)

@@ -1,0 +1,28 @@
+{
+  "webcrawler_sync": {
+    "source_type": "webcrawler",
+    "sync_log": {
+      "status": "success",
+      "items_created": 0,
+      "items_updated": 0
+    }
+  },
+  "filesystem_sync": {
+    "source_type": "filesystem",
+    "sync_log": {
+      "status": "success",
+      "items_created": 2
+    }
+  },
+  "retry_flow": {
+    "source_log": {
+      "id": "sync-failed-1",
+      "status": "success"
+    },
+    "retry_log": {
+      "id": "sync-retry-1",
+      "status": "success"
+    },
+    "audit_logs": []
+  }
+}

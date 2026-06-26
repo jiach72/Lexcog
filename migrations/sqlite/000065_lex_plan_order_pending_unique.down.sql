@@ -1,0 +1,1 @@
+DROP INDEX IF EXISTS uq_lex_addon_orders_pending_plan_per_tenant;

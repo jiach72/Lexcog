@@ -1,0 +1,57 @@
+:root {
+  --lex-public-paper: #fbfaf6;
+  --lex-public-bg: #f3f6f1;
+  --lex-public-ink: #10211f;
+  --lex-public-muted: #5e716b;
+  --lex-public-soft: #eaf2ed;
+  --lex-public-line: rgba(16, 33, 31, 0.1);
+  --lex-public-green: #0f6b5c;
+  --lex-public-green-strong: #075244;
+  --lex-public-green-soft: rgba(15, 107, 92, 0.1);
+  --lex-public-blue: #235f8f;
+  --lex-public-amber: #b7791f;
+}
+
+:root[theme-mode="dark"] {
+  --lex-public-paper: #181818;
+  --lex-public-bg: #1f2623;
+  --lex-public-ink: rgba(255, 255, 255, 0.9);
+  --lex-public-muted: rgba(255, 255, 255, 0.62);
+  --lex-public-soft: rgba(255, 255, 255, 0.08);
+  --lex-public-line: rgba(255, 255, 255, 0.1);
+  --lex-public-green: #43af8a;
+  --lex-public-green-strong: #80d2b6;
+  --lex-public-green-soft: rgba(67, 175, 138, 0.14);
+  --lex-public-blue: #7ca8d5;
+  --lex-public-amber: #d8a24b;
+}
+
+.lex-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--lex-public-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.lex-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: #ffffff;
+  background: var(--lex-public-green);
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 820;
+  line-height: 1;
+  box-shadow: 0 10px 24px rgba(15, 107, 92, 0.18);
+}
+
+.lex-brand-name {
+  font-size: 19px;
+  font-weight: 780;
+  letter-spacing: 0;
+}

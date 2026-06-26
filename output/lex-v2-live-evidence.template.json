@@ -1,0 +1,76 @@
+{
+  "scope": "lex-v2-live-evidence",
+  "environment": {
+    "name": "lexcog-v2-staging",
+    "type": "staging",
+    "tenant_slug": "acme-legal",
+    "executed_at": "2026-06-19T10:20:12.754Z"
+  },
+  "gates": {
+    "customer_or_staging_live_preflight": {
+      "status": "missing-live-evidence",
+      "command": "bash scripts/lex-v2-dedicated-cloud-check.sh --env-file .env --live --strict",
+      "executed_at": "",
+      "summary": "TODO: include --live --strict preflight output with no [FAIL] and 0 warning(s).",
+      "artifacts": [
+        {
+          "path": "output/live-evidence/live-preflight.txt",
+          "required": true
+        }
+      ]
+    },
+    "real_tenant_migration_dry_run": {
+      "status": "missing-live-evidence",
+      "command": "node scripts/lex-v2-migration-dry-run.mjs --source source-manifest.json --target target-manifest.json --json",
+      "executed_at": "",
+      "summary": "TODO: include real tenant migration dry-run JSON with ok=true and no issues.",
+      "artifacts": [
+        {
+          "path": "output/live-evidence/migration-dry-run.json",
+          "required": true
+        }
+      ]
+    },
+    "real_connector_sync_and_retry": {
+      "status": "missing-live-evidence",
+      "command": "delivery-runbook connector sync validation",
+      "executed_at": "",
+      "summary": "TODO: include real WebCrawler sync, real filesystem sync, and failed or partial retry evidence.",
+      "artifacts": [
+        {
+          "path": "output/live-evidence/connector-sync-and-retry.json",
+          "required": true
+        }
+      ]
+    },
+    "real_ops_dashboard_backend_reconciliation": {
+      "status": "missing-live-evidence",
+      "command": "delivery-runbook ops dashboard reconciliation",
+      "executed_at": "",
+      "summary": "TODO: include ops dashboard, backend reconciliation, and audit filter evidence.",
+      "artifacts": [
+        {
+          "path": "output/live-evidence/ops-reconciliation.json",
+          "required": true
+        }
+      ]
+    },
+    "full_cgo_docreader_platform_test_rerun": {
+      "status": "missing-live-evidence",
+      "command": "CGO_ENABLED=1 go test ./...",
+      "executed_at": "",
+      "summary": "TODO: include CGO_ENABLED=1 go test ./... output with DocReader and PASS.",
+      "artifacts": [
+        {
+          "path": "output/live-evidence/full-go-test.txt",
+          "required": true
+        }
+      ]
+    }
+  },
+  "signoff": {
+    "owner": "delivery@example.com",
+    "accepted_at": "",
+    "notes": "TODO: replace every missing-live-evidence gate with pass after attaching real customer/staging artifacts."
+  }
+}
